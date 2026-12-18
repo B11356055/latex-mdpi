@@ -9,6 +9,40 @@
   \microtypesetup{protrusion=false,expansion=false}
 \fi
 
+% Localize the MDPI-generated labels for this Traditional Chinese report.
+\makeatletter
+\gdef\@arttype{專題報告}
+\renewcommand{\abstractkeywords}{%
+  \isMonograph{}{\vspace{-8pt}%
+    \mdpi@abstractnotes@display{摘要}{6pt}{\@abstract}%
+    \mdpi@abstractnotes@runin{關鍵詞}{\@keyword}%
+    \vspace{4pt}\isBookContribution{}{\hrule}\vspace{12pt}%
+    \normalsize
+  }%
+}
+\renewcommand{\authorcontributions}[1]{%
+  \vspace{6pt}\noindent{\fontsize{9}{11.2}\selectfont\textbf{作者貢獻：} {#1}\par}}
+\renewcommand{\funding}[1]{%
+  \vspace{6pt}\noindent{\fontsize{9}{11.2}\selectfont\textbf{經費來源：} {#1}\par}}
+\renewcommand{\institutionalreview}[1]{%
+  \vspace{6pt}\noindent{\fontsize{9}{11.2}\selectfont\textbf{研究倫理審查聲明：} {#1}\par}}
+\renewcommand{\informedconsent}[1]{%
+  \vspace{6pt}\noindent{\fontsize{9}{11.2}\selectfont\textbf{知情同意聲明：} {#1}\par}}
+\renewcommand{\dataavailability}[1]{%
+  \vspace{6pt}\noindent{\fontsize{9}{11.2}\selectfont\textbf{資料可用性聲明：} {#1}\par}}
+\renewcommand{\acknowledgments}[1]{%
+  \vspace{6pt}\noindent{\fontsize{9}{11.2}\selectfont\textbf{致謝：} {#1}\par}}
+\renewcommand{\conflictsofinterest}[1]{%
+  \vspace{6pt}\noindent{\fontsize{9}{11.2}\selectfont\textbf{利益衝突聲明：} {#1}\par}}
+\renewcommand{\PublishersNote}{%
+  \null\par\noindent\fontsize{9}{11}\selectfont
+  \textbf{免責聲明／出版者聲明：} 本文所載陳述、意見及資料僅代表個別作者及貢獻者之觀點，並非 MDPI 或編輯之立場。MDPI 及編輯不對因本文所述之理念、方法、指示或產品而造成人員或財產損害負責。}
+\makeatother
+\renewcommand{\figurename}{圖}
+\renewcommand{\tablename}{表}
+\captionsetup[figure]{labelformat=empty}
+\captionsetup[table]{labelformat=empty}
+
 \firstpage{1}
 \makeatletter
 \setcounter{page}{\@firstpage}
@@ -36,6 +70,7 @@
 
 \begin{document}
 \nolinenumbers
+\rhead{\fontsize{8}{8}\selectfont\thepage{} / \pageref*{LastPage}}
 
 \section{緒論}
 
@@ -71,11 +106,11 @@
 \begin{figure}[H]
   \centering
   \includegraphics[width=8cm]{TKULogo}
-  \caption{淡江大學校徽。\label{fig1}}
+  \caption{圖~\thefigure：淡江大學校徽。\label{fig1}}
 \end{figure}
 
 \begin{table}[H]
-  \caption{市場焦點。\label{tab1}}
+  \caption{表~\thetable：市場焦點。\label{tab1}}
   \begin{tabularx}{\textwidth}{lXrrr}
     \toprule
     \textbf{時間} & \textbf{名稱} & \textbf{最新價} & \textbf{漲跌} & \textbf{漲跌％}\\
@@ -93,11 +128,11 @@
   \subfloat[校徽二]{\includegraphics[width=6.5cm]{TKULogo}}\\
   \subfloat[校徽三]{\includegraphics[width=6.5cm]{TKULogo}}
   \subfloat[校徽四]{\includegraphics[width=6.5cm]{TKULogo}}
-  \caption{淡江大學校徽多圖版面示例。\label{fig2}}
+  \caption{圖~\thefigure：淡江大學校徽多圖版面示例。\label{fig2}}
 \end{figure}
 
 \begin{table}[H]
-  \caption{智慧停車系統功能模組規劃。\label{tab2}}
+  \caption{表~\thetable：智慧停車系統功能模組規劃。\label{tab2}}
   \begin{tabularx}{\textwidth}{lXXX}
     \toprule
     \textbf{模組} & \textbf{核心功能} & \textbf{主要輸入} & \textbf{主要輸出}\\

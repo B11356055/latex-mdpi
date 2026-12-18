@@ -1,0 +1,138 @@
+% MDPI APA template adapted for the Week 13 assignment.
+% Compile with XeLaTeX. The supplied logo is included as TKULogo.jpg.
+\documentclass[preprintsapa,article,accept,moreauthors]{Definitions/mdpi}
+
+\usepackage{iftex}
+\ifXeTeX
+  \usepackage{xeCJK}
+  \setCJKmainfont{Microsoft JhengHei}
+  \microtypesetup{protrusion=false,expansion=false}
+\fi
+
+\firstpage{1}
+\makeatletter
+\setcounter{page}{\@firstpage}
+\makeatother
+\MSidnumber{0}
+\pubvolume{1}
+\articlenumber{0}
+\pubyear{2027}
+\copyrightyear{2027}
+\datereceived{}
+\datedecision{}
+\dateaccepted{}
+\datepublished{}
+
+\Title{AI校園智慧停車服務系統}
+
+\Author{廖翊宸\authormark{1}, 楊炳昱\authormark{2}}
+\AuthorNames{廖翊宸 and 楊炳昱}
+\address{%
+\affiliation{1}{淡江大學資訊管理學系; ethan941102@gmail.com}
+\affiliation{2}{淡江大學資訊管理學系; yangbingyu@example.com}}
+
+\abstract{本專題提出「AI校園智慧停車服務系統」之規劃構想，回應校園停車資訊分散、駕駛人難以及時掌握車位狀況等問題。系統以即時車位資訊為核心，整合車位狀態蒐集、資料更新、查詢介面與智慧推薦流程，讓使用者可依校區、停車區域及需求取得停車資訊。本文採系統分析與設計方式，整理使用情境、功能需求及資料處理流程，並說明未來可透過影像辨識或感測設備提升車位狀態更新效率。本文目前著重於系統規劃，未宣稱已完成校園實地部署或量化成效驗證；後續仍需以實際使用資料進行效能與使用者經驗評估。}
+\keyword{智慧停車; 校園服務; 人工智慧; 資訊系統設計}
+
+\begin{document}
+\nolinenumbers
+
+\section{緒論}
+
+校園停車場在尖峰時段容易出現車位資訊不透明、駕駛人反覆尋找空位等情形，增加通行時間與場域管理負擔。若能將車位狀態、停車區域及校園地圖資訊整合至單一服務介面，使用者便可在抵達停車區前先掌握可用資訊，管理單位亦能更有效地了解停車需求。
+
+本專題以淡江大學校園情境為設計背景，規劃一套結合人工智慧概念的智慧停車服務系統。本文目的在於整理使用者需求、提出系統架構與主要功能，並說明後續實作及驗證方向。本文所述為系統設計方案，非實地測試結果。
+
+\section{系統分析與設計方法}
+
+本專題採需求分析與系統設計方法，先整理校園停車情境中的使用者需求，再將需求拆解為資料蒐集、車位狀態管理、查詢推薦及管理介面等模組。系統資料可由人工回報、感測器或攝影設備取得；若採用影像辨識，須另行評估場域授權、個人資料保護與辨識錯誤處理機制。
+
+系統設計以「資訊即時、操作簡易、資料可追溯」為原則，並將實際部署與成效驗證列為後續工作。
+
+\section{系統規劃成果}
+
+本專題完成智慧停車服務系統之初步需求整理與功能規劃。系統預計提供校園停車區域查詢、即時車位狀態呈現、目的地導引及管理端資料維護等功能；智慧推薦則可依使用者目的地與車位狀態排序候選停車區。由於目前尚未進行正式部署與量化測試，以下內容為設計成果，不代表實測效能。
+
+\subsection{主要功能與使用流程}
+
+系統主要功能如下：
+\begin{itemize}
+  \item 使用者可依校區或目的地查詢停車區及可用車位資訊；
+  \item 系統依據最新狀態更新畫面，並提供前往停車區的導引資訊；
+  \item 管理者可維護停車區資料、檢視狀態更新紀錄及處理異常回報。
+\end{itemize}
+
+預計使用流程為：使用者輸入目的地或選擇校區，系統查詢可用停車區與車位狀態並呈現候選結果，使用者選擇停車區後再依校園地圖資訊前往。此流程整合車位資訊查詢與校園導引；後續實作可依校方資料來源決定採用管理端更新、感測設備或影像辨識。
+
+\subsection{校徽圖片與市場焦點資料}
+
+圖~\ref{fig1}與圖~\ref{fig2}使用淡江大學校徽。表~\ref{tab1}依題目提供的市場資料整理。
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=8cm]{TKULogo}
+  \caption{淡江大學校徽。\label{fig1}}
+\end{figure}
+
+\begin{table}[H]
+  \caption{市場焦點。\label{tab1}}
+  \begin{tabularx}{\textwidth}{lXrrr}
+    \toprule
+    \textbf{時間} & \textbf{名稱} & \textbf{最新價} & \textbf{漲跌} & \textbf{漲跌％}\\
+    \midrule
+    12/11 & 台積電 & 2,010.00 & -100 & -4.74\%\\
+    12/12 & 台積電ADR & 330.97 & +6.71 & +2.07\%\\
+    12/12 & 輝達 & 127.530 & +1.96 & +1.56\%\\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \subfloat[校徽一]{\includegraphics[width=6.5cm]{TKULogo}}
+  \subfloat[校徽二]{\includegraphics[width=6.5cm]{TKULogo}}\\
+  \subfloat[校徽三]{\includegraphics[width=6.5cm]{TKULogo}}
+  \subfloat[校徽四]{\includegraphics[width=6.5cm]{TKULogo}}
+  \caption{淡江大學校徽多圖版面示例。\label{fig2}}
+\end{figure}
+
+\begin{table}[H]
+  \caption{智慧停車系統功能模組規劃。\label{tab2}}
+  \begin{tabularx}{\textwidth}{lXXX}
+    \toprule
+    \textbf{模組} & \textbf{核心功能} & \textbf{主要輸入} & \textbf{主要輸出}\\
+    \midrule
+    資訊查詢 & 車位狀態查詢 & 校區、目的地 & 可用停車區\\
+    車位導引 & 顯示校園路徑 & 使用者選擇 & 地圖與路徑資訊\\
+    狀態維護 & 更新車位狀態 & 管理端或設備資料 & 車位狀態紀錄\\
+    推薦服務 & 候選停車區排序 & 目的地、車位狀態 & 建議停車區\\
+    \bottomrule
+  \end{tabularx}
+  \tablefooter{表中功能為本專題規劃，尚待系統實作與測試。}
+\end{table}
+
+表~\ref{tab2}整理系統的主要功能模組及其輸入輸出，作為後續原型開發與需求驗收的依據。
+
+\subsection{資料更新與驗證規劃}
+
+系統資料更新頻率須配合車位狀態來源設定，並記錄資料時間戳記，以便辨識過期資訊。未來測試可比較系統顯示狀態與現場實際狀態，並蒐集查詢成功率、更新延遲及使用者操作回饋；目前尚未取得測試數據，因此不提供量化成效結論。
+
+\section{討論}
+
+本系統規劃以整合停車資訊與降低尋位成本為目標，主要價值在於讓駕駛人於行前取得一致的車位資訊，並協助管理端掌握資料更新狀況。系統能否有效運作，仍取決於車位資料來源的即時性、校園網路環境及使用者操作便利性。若未來導入影像辨識或感測器，應評估設備維護成本、辨識錯誤率、個人資料保護與場域使用規範；正式上線前亦應以小規模試辦檢驗資訊正確率及使用者回饋。
+
+\section{結論}
+
+本專題完成校園智慧停車服務系統的初步需求分析與功能設計，提出車位資訊查詢、狀態更新、導引及管理端維護等核心模組。由於目前尚無實際部署與測試資料，系統效益仍待後續以校園場域試辦、資料正確率分析及使用者研究驗證。未來可進一步完成原型、串接合法且可靠的車位資料來源，並評估服務的可用性與維運可行性。
+
+\authorcontributions{概念設計、系統分析與本文撰寫由廖翊宸及楊炳昱共同完成；兩位作者皆已閱讀並同意本文內容。}
+\funding{本專題未接受外部經費補助。}
+\institutionalreview{不適用；本文為系統規劃，未涉及人體或動物研究。}
+\informedconsent{不適用；本文未蒐集或分析可識別個人之研究資料。}
+\dataavailability{本文為系統規劃文件，未產生或分析新的研究資料；表~\ref{tab1}所列數值依題目提供內容整理。}
+\acknowledgments{本文初稿與排版曾使用生成式 AI 輔助，作者已檢閱並修訂內容，並對本文負責。}
+\conflictsofinterest{作者聲明無利益衝突。}
+\abbreviations{縮寫}{本文未使用需另行說明之縮寫。}
+
+\PublishersNote{}
+\end{document}
